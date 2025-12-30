@@ -16,7 +16,9 @@ import {
   TextToImagePayload,
   TextToSpeechPayload,
 } from '../types';
+import { AgentRuntimeErrorType } from '../types/error';
 import { AuthenticatedImageRuntime, CreateImagePayload } from '../types/image';
+import { AgentRuntimeError } from '../utils/createError';
 import { LobeRuntimeAI } from './BaseAI';
 
 export interface AgentChatOptions {
