@@ -111,7 +111,11 @@ export const documentChunks = pgTable(
 
     createdAt: createdAt(),
   },
-  (t) => [primaryKey({ columns: [t.documentId, t.chunkId] })],
+  (t) => [
+    primaryKey({ columns: [t.documentId, t.chunkId] }),
+    index('document_chunks_document_id_idx').on(t.documentId),
+    index('document_chunks_chunk_id_idx').on(t.chunkId),
+  ],
 );
 
 export type NewDocumentChunk = typeof documentChunks.$inferInsert;
