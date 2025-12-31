@@ -10,17 +10,17 @@ import { SessionStoreState, initialState } from './initialState';
 import { SessionAction, createSessionSlice } from './slices/session/action';
 import { SessionGroupAction, createSessionGroupSlice } from './slices/sessionGroup/action';
 
-//  ===============  聚合 createStoreFn ============ //
+//  ===============  Aggregate createStoreFn ============ //
 
 export interface SessionStore extends SessionAction, SessionGroupAction, SessionStoreState {}
 
 const createStore: StateCreator<SessionStore, [['zustand/devtools', never]]> = (...parameters) => ({
-  ...initialState,
   ...createSessionSlice(...parameters),
+  ...initialState,
   ...createSessionGroupSlice(...parameters),
 });
 
-//  ===============  implement useStore ============ //
+//  ===============  Implement useStore ============ //
 const devtools = createDevtools('session');
 
 export const useSessionStore = createWithEqualityFn<SessionStore>()(
