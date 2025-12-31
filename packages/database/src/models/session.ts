@@ -656,7 +656,8 @@ export class SessionModel {
       const results = await this.db.query.agents.findMany({
         limit: pageSize,
         offset,
-        orderBy: [desc(agents.updatedAt)],
+        // Keep deterministic ordering for keyword search results
+        orderBy: [asc(agents.userId)],
         where: and(
           eq(agents.userId, this.userId),
           or(
@@ -667,7 +668,7 @@ export class SessionModel {
             ),
           ),
         ),
-        with: { agentsToSessions: { columns: {}, with: { session: true } } },
+        with: { agentsToSessions: { with: { session: true } } },
       });
 
       // Filter and map results, ensuring valid session associations
