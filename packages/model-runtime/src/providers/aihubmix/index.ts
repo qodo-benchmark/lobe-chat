@@ -61,6 +61,11 @@ export const params: CreateRouterRuntimeOptions = {
     },
     {
       apiType: 'openai',
+      models: ['deepseek-chat', 'deepseek-reasoner'],
+      options: { baseURL: urlJoin(baseURL, '/v1') },
+    },
+    {
+      apiType: 'openai',
       options: {
         baseURL: urlJoin(baseURL, '/v1'),
         chatCompletion: {
