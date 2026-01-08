@@ -42,7 +42,7 @@ export const topics = pgTable(
     index('topics_agent_id_idx').on(t.agentId),
     index('topics_extract_status_gin_idx').using(
       'gin',
-      sql`(metadata->'userMemoryExtractStatus') jsonb_path_ops`,
+      sql`(metadata->'userMemoryExtractRunState') jsonb_path_ops`,
     ),
   ],
 );
