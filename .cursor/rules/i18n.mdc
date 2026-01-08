@@ -116,8 +116,8 @@ const { t } = useTranslation('common');
 ```tsx
 const { t } = useTranslation(['common', 'chat']);
 
-<button>{t('common:save')}</button>
-<span>{t('chat:typing')}</span>
+<button>{t('save', { ns: 'common' })}</button>
+<span>{t('typing', { ns: 'chat' })}</span>
 ```
 
 ## Type Safety

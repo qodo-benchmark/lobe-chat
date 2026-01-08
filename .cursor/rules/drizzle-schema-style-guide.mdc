@@ -55,7 +55,7 @@ Commonly used column definitions, especially for timestamps, are centralized in 
 
 ### Indexes
 
-- Defined in the table's second argument: `pgTable('name', {...columns}, (t) => ({ indexName: indexType().on(...) }))`
+- Defined in the table's second argument: `pgTable('name', {...columns}, (t) => [indexName: indexType().on(...)])`
 - Use `uniqueIndex()` for unique constraints and `index()` for non-unique indexes
 - Naming pattern: `table_name_column(s)_idx` or `table_name_column(s)_unique`
 - Many tables feature a `clientId: text('client_id')` column, often part of a composite unique index with `user_id`

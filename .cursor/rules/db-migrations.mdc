@@ -20,7 +20,6 @@ and update the following files:
 
 - packages/database/migrations/meta/\_journal.json
 - packages/database/src/core/migrations.json
-- docs/development/database-schema.dbml
 
 ## Step2: optimize the migration sql fileName
 
