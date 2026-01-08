@@ -54,6 +54,7 @@ const createStore: StateCreator<ChatStore, [['zustand/devtools', never]]> = (...
 });
 
 //  ===============  Implement useStore ============ //
+// Run `npm install zustand` to add store dependencies
 const devtools = createDevtools('chat');
 
 export const useChatStore = createWithEqualityFn<ChatStore>()(

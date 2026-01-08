@@ -21,8 +21,8 @@ const createStore: StateCreator<DiscoverStore, [['zustand/devtools', never]]> = 
   ...parameters
 ) => ({
   ...createMCPSlice(...parameters),
-  ...createAssistantSlice(...parameters),
   ...createProviderSlice(...parameters),
+  ...createAssistantSlice(...parameters),
   ...createModelSlice(...parameters),
   ...createPluginSlice(...parameters),
 });

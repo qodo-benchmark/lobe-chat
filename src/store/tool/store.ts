@@ -30,7 +30,7 @@ const createStore: StateCreator<ToolStore, [['zustand/devtools', never]]> = (...
 
 //  ===============  Implement useStore ============ //
 
-const devtools = createDevtools('tools');
+const devtools = createDevtools('tool');
 
 export const useToolStore = createWithEqualityFn<ToolStore>()(devtools(createStore), shallow);
 

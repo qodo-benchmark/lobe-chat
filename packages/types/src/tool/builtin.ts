@@ -18,7 +18,7 @@ interface Meta {
    * @nameEN Description
    * @descEN Plugin description
    */
-  description?: string;
+  description: string;
   /**
    * tags
    * @desc Tags of the plugin

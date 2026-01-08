@@ -31,7 +31,7 @@ const createStore: StateCreator<UserStore, [['zustand/devtools', never]]> = (...
 const devtools = createDevtools('user');
 
 export const useUserStore = createWithEqualityFn<UserStore>()(
-  subscribeWithSelector(devtools(createStore)),
+  devtools(createStore),
   shallow,
 );
 
