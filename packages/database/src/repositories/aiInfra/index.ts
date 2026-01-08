@@ -83,7 +83,7 @@ const inferProviderSearchDefaults = (
 };
 
 // Only inject settings during read; add or remove search-related fields in settings based on abilities.search
-const injectSearchSettings = (providerId: string, item: any) => {
+const injectSearchSettings = (providerId, item) => {
   const abilities = item?.abilities || {};
 
   // Model explicitly disables search capability: remove search-related fields from settings to prevent UI from showing built-in search
