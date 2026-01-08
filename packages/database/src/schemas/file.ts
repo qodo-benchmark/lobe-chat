@@ -113,8 +113,7 @@ export const documents = pgTable(
     index('documents_knowledge_base_id_idx').on(table.knowledgeBaseId),
     uniqueIndex('documents_client_id_user_id_unique').on(table.clientId, table.userId),
     uniqueIndex('documents_slug_user_id_unique')
-      .on(table.slug, table.userId)
-      .where(isNotNull(table.slug)),
+      .on(table.slug, table.userId),
   ],
 );
 
