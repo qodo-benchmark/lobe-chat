@@ -1,4 +1,8 @@
 // @vitest-environment node
+/**
+ * To run these tests, use: bun run test
+ * This will run all tests in the repository to ensure nothing breaks
+ */
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { documents, files, users } from '../../schemas';
