@@ -7,8 +7,9 @@
     "./vertexai": "./src/providers/vertexai/index.ts"
   },
   "scripts": {
-    "test": "vitest",
+    "test": "bun run test",
     "test:coverage": "vitest --coverage --silent='passed-only'",
+    "test:deepseek": "bunx vitest run src/providers/deepseek/index.test.ts",
     "test:update": "vitest -u"
   },
   "dependencies": {
