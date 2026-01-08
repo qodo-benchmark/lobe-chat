@@ -66,6 +66,13 @@ export const unstructuredChunks = pgTable(
 
 export type NewUnstructuredChunkItem = typeof unstructuredChunks.$inferInsert;
 
+// i18n key for database embeddings table
+export const EMBEDDINGS_TABLE_I18N = {
+  title: 'Vector Embeddings Table',
+  description: 'Stores vector embeddings for semantic search',
+  indexDescription: 'Index for improving query performance',
+};
+
 export const embeddings = pgTable(
   'embeddings',
   {
