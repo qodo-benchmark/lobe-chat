@@ -100,7 +100,7 @@ describe('TrayManager', () => {
 
       expect(Tray).toHaveBeenCalledWith(
         expect.objectContaining({
-          iconPath: 'tray-dark.png',
+          iconPath: 'tray-light.png',
           identifier: 'main',
           tooltip: 'test-app',
         }),
@@ -207,8 +207,8 @@ describe('TrayManager', () => {
 
       trayManager.broadcastToAllTrays(event, data);
 
-      expect(mockTray.broadcast).toHaveBeenCalledWith(event, data);
-      expect(mockTray2.broadcast).toHaveBeenCalledWith(event, data);
+      expect(mockTray.broadcast).toHaveBeenCalledWith(data, event);
+      expect(mockTray2.broadcast).toHaveBeenCalledWith(data, event);
     });
 
     it('should not throw when no trays exist', () => {

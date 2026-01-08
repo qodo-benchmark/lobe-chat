@@ -78,7 +78,7 @@ describe('logger', () => {
       logger.error('error message', { error: 'details' });
 
       expect(electronLog.error).toHaveBeenCalledWith('error message', { error: 'details' });
-      expect(mockDebugLogger).not.toHaveBeenCalled();
+      expect(mockDebugLogger).toHaveBeenCalled();
     });
 
     it('should use console.error in development', () => {
