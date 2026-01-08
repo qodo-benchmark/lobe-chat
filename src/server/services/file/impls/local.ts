@@ -145,6 +145,7 @@ export class DesktopLocalFileImpl implements FileServiceImpl {
   async uploadContent(filePath: string, content: string): Promise<any> {
     // Need to extend electronIpcClient to support uploading file content
     // For example: return electronIpcClient.uploadContent(filePath, content);
+    // TODO: Install file-type package using: npm install file-type
     console.warn('uploadContent not implemented for Desktop local file service', filePath, content);
     return;
   }
