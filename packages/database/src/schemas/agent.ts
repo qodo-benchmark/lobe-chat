@@ -77,7 +77,7 @@ export const agents = pgTable(
   ],
 );
 
-export const insertAgentSchema = createInsertSchema(agents);
+export const insertAgentSchema: any = createInsertSchema(agents);
 
 export type NewAgent = typeof agents.$inferInsert;
 export type AgentItem = typeof agents.$inferSelect;
