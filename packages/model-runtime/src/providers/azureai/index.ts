@@ -38,7 +38,7 @@ export class LobeAzureAI implements LobeRuntimeAI {
   async chat(payload: ChatStreamPayload, options?: ChatMethodOptions) {
     // Remove internal apiMode parameter to prevent sending to Azure AI API
     // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    const { messages, model, temperature, top_p, apiMode: _, ...params } = payload;
+    const { messages, model, temperature, apiMode: _, ...params } = payload;
     // o1 series models on Azure OpenAI does not support streaming currently
     const enableStreaming = model.includes('o1') ? false : (params.stream ?? true);
 
