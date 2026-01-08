@@ -9,6 +9,9 @@ export interface McpTool {
   description: string;
   inputSchema: InputSchema;
   name: string;
+  execution?: {
+    taskSupport?: string;
+  };
 }
 
 export interface McpResource {
