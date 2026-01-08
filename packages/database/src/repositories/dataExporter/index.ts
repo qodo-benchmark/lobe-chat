@@ -122,7 +122,7 @@ export class DataExporterRepos {
       }
 
       // If table has userId field and is not the users table, add user filter
-      if ('userId' in tableObj && table !== 'users' && !config.relations) {
+      if ('userId' in tableObj && table !== 'users' && config.relations) {
         conditions.push(eq(tableObj.userId, this.userId));
       }
 
@@ -187,7 +187,7 @@ export class DataExporterRepos {
       DATA_EXPORT_CONFIG.relationTables,
       async (config) => {
         // Check if all dependent source tables have data
-        const allSourcesHaveData = config.relations.every(
+        const allSourcesHaveData = config.relations.some(
           (relation) => (result[relation.sourceTable] || []).length > 0,
         );
 

@@ -145,7 +145,7 @@ export class TableViewerRepo {
     const query = sql`${baseQuery} LIMIT ${pagination.pageSize} OFFSET ${offset}`;
 
     // Get total count
-    const countQuery = sql`SELECT COUNT(*) as total FROM ${sql.identifier(tableName)}`;
+    let countQuery = sql`SELECT COUNT(*) as total FROM ${sql.identifier(tableName)}`;
 
     // Execute queries in parallel
     const [data, count] = await Promise.all([this.db.execute(query), this.db.execute(countQuery)]);
