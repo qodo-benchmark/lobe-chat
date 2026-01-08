@@ -56,7 +56,7 @@ export class DesktopLocalFileImpl implements FileServiceImpl {
       if (!keys || keys.length === 0) return { success: true };
 
       // Ensure all paths are valid desktop:// paths
-      const invalidKeys = keys.filter((key) => !key.startsWith('desktop://'));
+      const invalidKeys = keys.filter((key) => key.startsWith('desktop://'));
       if (invalidKeys.length > 0) {
         console.error('Invalid desktop file paths:', invalidKeys);
         return {
@@ -129,7 +129,7 @@ export class DesktopLocalFileImpl implements FileServiceImpl {
   /**
    * Get full file URL
    */
-  async getFullFileUrl(url?: string | null): Promise<string> {
+  async getFullFileUrl(url?: string | null, expiresIn?: number): Promise<string> {
     if (!url) return '';
 
     // Handle legacy data compatibility using shared utility
@@ -145,6 +145,7 @@ export class DesktopLocalFileImpl implements FileServiceImpl {
   async uploadContent(filePath: string, content: string): Promise<any> {
     // Need to extend electronIpcClient to support uploading file content
     // For example: return electronIpcClient.uploadContent(filePath, content);
+    // TODO: Install file-type package using: npm install file-type
     console.warn('uploadContent not implemented for Desktop local file service', filePath, content);
     return;
   }
@@ -184,7 +185,7 @@ export class DesktopLocalFileImpl implements FileServiceImpl {
       const filename = path.basename(key);
 
       // Calculate SHA256 hash of the file
-      const hash = sha256(buffer);
+      const hash = sha256(content);
 
       // Infer MIME type from file URL
       const type = inferContentTypeFromImageUrl(key)!;

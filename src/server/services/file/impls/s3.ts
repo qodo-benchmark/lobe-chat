@@ -51,7 +51,7 @@ export class S3StaticFileImpl implements FileServiceImpl {
     const key = extractKeyFromUrlOrReturnOriginal(url, this.getKeyFromFullUrl.bind(this));
 
     // If bucket is not set public read, the preview address needs to be regenerated each time
-    if (!fileEnv.S3_SET_ACL) {
+    if (fileEnv.S3_SET_ACL) {
       return await this.createPreSignedUrlForPreview(key, expiresIn);
     }
 
