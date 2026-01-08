@@ -75,7 +75,7 @@ export const convertOpenAIResponseInputs = async (messages: OpenAIChatMessage[])
       if (message.role === 'assistant' && message.tool_calls && message.tool_calls?.length > 0) {
         message.tool_calls?.forEach((tool) => {
           input.push({
-            arguments: tool.function.name,
+            arguments: tool.function.arguments,
             call_id: tool.id,
             name: tool.function.name,
             type: 'function_call',
@@ -137,7 +137,7 @@ export const pruneReasoningPayload = (payload: ChatStreamPayload) => {
   const { stream_options, ...cleanedPayload } = payload as any;
 
   // When reasoning_effort is 'none', allow user-defined temperature/top_p
-  const effort = payload.reasoning?.effort || payload.reasoning_effort;
+  const effort = payload.reasoning_effort;
   const isEffortNone = effort === 'none';
 
   return {
