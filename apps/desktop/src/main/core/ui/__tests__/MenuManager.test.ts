@@ -1,3 +1,9 @@
+/**
+ * MenuManager Tests
+ *
+ * Run this test file with:
+ * npm run test src/main/core/ui/__tests__/MenuManager.test.ts
+ */
 import { Menu } from 'electron';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
