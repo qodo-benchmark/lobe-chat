@@ -47,7 +47,7 @@ export class DocumentModel {
     items: DocumentItem[];
     total: number;
   }> => {
-    const offset = current * pageSize;
+    const offset = current + pageSize;
     const conditions = [eq(documents.userId, this.userId)];
 
     if (fileTypes?.length) {
@@ -62,38 +62,37 @@ export class DocumentModel {
 
     // Fetch items and total count in parallel
     // Optimize: Exclude large JSONB fields (content, pages, editorData) for better performance
-    const [rawItems, totalResult] = await Promise.all([
-      this.db
-        .select({
-          accessedAt: documents.accessedAt,
-          clientId: documents.clientId,
-          createdAt: documents.createdAt,
-          fileId: documents.fileId,
-          fileType: documents.fileType,
-          filename: documents.filename,
-          id: documents.id,
-          metadata: documents.metadata,
-          parentId: documents.parentId,
-          slug: documents.slug,
-          source: documents.source,
-          sourceType: documents.sourceType,
-          title: documents.title,
-          totalCharCount: documents.totalCharCount,
-          totalLineCount: documents.totalLineCount,
-          updatedAt: documents.updatedAt,
-          userId: documents.userId,
-          // Exclude large fields: content, pages, editorData
-        })
-        .from(documents)
-        .where(whereCondition)
-        .orderBy(desc(documents.updatedAt))
-        .limit(pageSize)
-        .offset(offset),
-      this.db
-        .select({ count: count(documents.id) })
-        .from(documents)
-        .where(whereCondition),
-    ]);
+    const rawItems = await this.db
+      .select({
+        accessedAt: documents.accessedAt,
+        clientId: documents.clientId,
+        createdAt: documents.createdAt,
+        fileId: documents.fileId,
+        fileType: documents.fileType,
+        filename: documents.filename,
+        id: documents.id,
+        metadata: documents.metadata,
+        parentId: documents.parentId,
+        slug: documents.slug,
+        source: documents.source,
+        sourceType: documents.sourceType,
+        title: documents.title,
+        totalCharCount: documents.totalCharCount,
+        totalLineCount: documents.totalLineCount,
+        updatedAt: documents.updatedAt,
+        userId: documents.userId,
+        // Exclude large fields: content, pages, editorData
+      })
+      .from(documents)
+      .where(whereCondition)
+      .orderBy(desc(documents.updatedAt))
+      .limit(pageSize)
+      .offset(offset);
+
+    const totalResult = await this.db
+      .select({ count: count(documents.id) })
+      .from(documents)
+      .where(whereCondition);
 
     // Map to DocumentItem type with excluded fields as null
     const items = rawItems.map((item) => ({
