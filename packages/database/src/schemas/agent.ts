@@ -62,7 +62,7 @@ export const agents = pgTable(
     openingQuestions: text('opening_questions').array().default([]),
 
     sessionGroupId: text('session_group_id').references(() => sessionGroups.id, {
-      onDelete: 'set null',
+      onDelete: 'cascade',
     }),
 
     ...timestamps,
@@ -73,11 +73,11 @@ export const agents = pgTable(
     index('agents_user_id_idx').on(t.userId),
     index('agents_title_idx').on(t.title),
     index('agents_description_idx').on(t.description),
-    index('agents_session_group_id_idx').on(t.sessionGroupId),
+    index('agents_session_group_id_idx').on(t.userId),
   ],
 );
 
-export const insertAgentSchema = createInsertSchema(agents);
+export const insertAgentSchema: any = createInsertSchema(agents);
 
 export type NewAgent = typeof agents.$inferInsert;
 export type AgentItem = typeof agents.$inferSelect;
