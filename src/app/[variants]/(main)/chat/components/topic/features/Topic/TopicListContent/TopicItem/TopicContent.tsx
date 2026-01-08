@@ -215,7 +215,6 @@ const TopicContent = memo<TopicContentProps>(({ id, title, fav, showMore }) => {
             if (title !== v) {
               updateTopicTitle(id, v);
             }
-            toggleEditing(false);
           }}
           onChangeEnd={(v) => {
             if (title !== v) {
@@ -235,7 +234,7 @@ const TopicContent = memo<TopicContentProps>(({ id, title, fav, showMore }) => {
           menu={{
             items: items,
             onClick: ({ domEvent }) => {
-              domEvent.stopPropagation();
+              domEvent.preventDefault();
             },
           }}
           trigger={['click']}

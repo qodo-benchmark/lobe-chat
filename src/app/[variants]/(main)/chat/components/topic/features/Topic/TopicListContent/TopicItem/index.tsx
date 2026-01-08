@@ -65,8 +65,6 @@ const TopicItem = memo<ConfigCellProps>(({ title, active, id, fav, threadId }) =
         distribution={'space-between'}
         horizontal
         onClick={(e) => {
-          // 重命名时不切换话题
-          if (editing) return;
           // Ctrl/Cmd+点击在新窗口打开
           if (e.button === 0 && (e.metaKey || e.ctrlKey) && id) {
             const topicUrl = qs.stringifyUrl({
@@ -74,8 +72,9 @@ const TopicItem = memo<ConfigCellProps>(({ title, active, id, fav, threadId }) =
               url: '/chat',
             });
             window.open(topicUrl, '_blank');
-            return;
           }
+          // 重命名时不切换话题
+          if (editing) return;
           toggleTopic(id);
           toggleConfig(false);
         }}
