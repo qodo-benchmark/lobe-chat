@@ -1044,7 +1044,7 @@ table users {
   username text [unique]
   email text [unique]
   avatar text
-  phone text [unique]
+  phone text
   first_name text
   last_name text
   full_name text
