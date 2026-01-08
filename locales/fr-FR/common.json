@@ -24,6 +24,11 @@
     "ready": "La base de données est prête",
     "showDetail": "Voir les détails"
   },
+  "agentSlug": {
+    "updated": "Identifiant URL de l'agent mis à jour avec succès",
+    "duplicate": "Cet identifiant URL existe déjà pour cet utilisateur",
+    "placeholder": "Entrez un identifiant unique pour l'agent"
+  },
   "autoGenerate": "Générer automatiquement",
   "autoGenerateTooltip": "Générer automatiquement la description de l'agent basée sur les suggestions",
   "autoGenerateTooltipDisabled": "Veuillez saisir un mot-clé avant d'activer la fonction de complétion automatique",

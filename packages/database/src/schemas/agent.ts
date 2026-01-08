@@ -28,7 +28,7 @@ export const agents = pgTable(
       .primaryKey()
       .$defaultFn(() => idGenerator('agents'))
       .notNull(),
-    slug: varchar('slug', { length: 100 }).$defaultFn(() => randomSlug(3)),
+    slug: varchar('slug', { length: 100 }).$defaultFn(() => randomSlug(4)),
     title: varchar('title', { length: 255 }),
     description: varchar('description', { length: 1000 }),
     tags: jsonb('tags').$type<string[]>().default([]),
